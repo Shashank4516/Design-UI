@@ -1,0 +1,284 @@
+:root {
+  --main-color: #070707;
+  --heading-color: #fff;
+  --primary-color: #f4f3ed;
+  --lighter-color: #f7f7f7;
+  --subtitle-color: #f7f7f7;
+  --black-color: #070707;
+  --border-color: rgba(255, 255, 255, 0.0784313725);
+  --button-border: rgba(119, 119, 125, 0.2);
+  --body-background: #000;
+  --grey-bg: #e6eaee;
+  --text-font: "Poppins", sans-serif;
+  --title-font: "Oswald", sans-serif;
+}
+
+body {
+  /* color: #e6eaee; */
+  /* background: var(--body-background); */
+  font-weight: 400;
+  line-height: 30px;
+  font-size: 16px;
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+}
+
+/* Performance Optimizations for Smooth Scrolling */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: unset !important;
+}
+
+/* Lenis Smooth Scroll CSS (Template_file method) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Optimize GPU acceleration for smooth animations */
+.service-item,
+.scroller__inner,
+.company-design-area {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Optimize scroll-dependent elements */
+.progress-wrap {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+h1,
+.h1,
+h2,
+.h2,
+h3,
+.h3,
+h4,
+.h4,
+h5,
+.h5,
+h6,
+.h6,
+.accordion-item .accordion-button {
+  /* color: var(--heading-color); */
+  font-family: "Oswald", sans-serif;
+}
+
+.services-area {
+  padding-top: 100px;
+  padding-bottom: 100px;
+  background-color: var(--primary-color);
+}
+
+.service-item {
+  position: relative;
+  padding: 60px 40px;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  background: var(--lighter-color);
+  margin-bottom: 30px;
+  -webkit-transition: 0.5s;
+  transition: 0.5s;
+}
+
+.service-item:hover.service-item h5 {
+  color: var(--primary-color);
+  background: var(--main-color);
+  -webkit-transition: 0.5s;
+  transition: 0.5s;
+}
+
+.section-title h2 {
+  margin-bottom: 15px;
+  font-size: 60px;
+  line-height: 70px;
+  text-transform: uppercase;
+  padding: 20px;
+}
+
+.section-black-title h2 {
+  color: var(--main-color);
+}
+
+.service-item h5 {
+  margin-bottom: 60px;
+  color: rgb(119, 119, 125);
+  font-family: var(--text-font);
+  border: 1px solid;
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 14px;
+  border-radius: 6px;
+  -webkit-transition: 0.5s;
+  transition: 0.5s;
+}
+
+.service-item p {
+  margin-bottom: 0;
+  color: rgb(119, 119, 125);
+}
+
+.service-item h4 {
+  color: var(--main-color);
+  font-size: 30px;
+  text-transform: uppercase;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.service-item i {
+  position: absolute;
+  font-size: 60px;
+  color: var(--main-color);
+  -webkit-transition: 0.5s;
+  transition: 0.5s;
+  top: 18%;
+  right: 4%;
+  font-size: 30px;
+}
+
+.service-item:hover {
+  border-color: var(--primary-color);
+  -webkit-transition: 0.5s;
+  transition: 0.5s;
+}
+
+.service-item:hover.service-item i {
+  rotate: 45deg;
+}
+
+.service-item:hover .details-btn {
+  color: var(--black-color);
+  background: var(--primary-color);
+}
+
+.ri-arrow-right-up-line:before {
+  content: "\ea70";
+}
+
+[class^="ri-"],
+[class*=" ri-"] {
+  font-family: "remixicon" !important;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* SCROLLER CSS */
+.company-design-area {
+  padding: 100px 0px;
+  background-color: #000;
+}
+
+.company-design-area h2 {
+  text-transform: uppercase;
+  font-size: 16px;
+  text-align: center;
+  color: #fff;
+  margin-bottom: 30px;
+  letter-spacing: 5px;
+  font-weight: 500;
+}
+
+.scroller__inner {
+  padding-block: 16px;
+  padding-block: 1rem;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 80px;
+  gap: 5rem;
+}
+
+.scroller__inner img {
+  margin-right: 30px;
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.scroller__inner img:hover {
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+.scroller[data-animated="true"] {
+  overflow: hidden;
+  -webkit-mask: -webkit-linear-gradient(
+    left,
+    transparent,
+    white 20% white 80% transparent
+  );
+  mask: linear-gradient(90deg, transparent, white 20%, white 80%, transparent);
+}
+
+.scroller[data-animated="true"] .scroller__inner {
+  width: -webkit-max-content;
+  width: -moz-max-content;
+  width: max-content;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-animation: scroll var(--_animation-duration, 40s)
+    var(--_animation-direction, forwards) linear infinite;
+  animation: scroll var(--_animation-duration, 40s)
+    var(--_animation-direction, forwards) linear infinite;
+}
+
+.scroller[data-direction="right"] {
+  --_animation-direction: reverse;
+}
+
+.scroller[data-direction="left"] {
+  --_animation-direction: forwards;
+}
+
+.scroller[data-speed="fast"] {
+  --_animation-duration: 20s;
+}
+
+.scroller[data-speed="slow"] {
+  --_animation-duration: 60s;
+}
+
+@-webkit-keyframes scroll {
+  to {
+    -webkit-transform: translate(calc(-50% - 0.5rem));
+    transform: translate(calc(-50% - 0.5rem));
+  }
+}
+
+@keyframes scroll {
+  to {
+    -webkit-transform: translate(calc(-50% - 0.5rem));
+    transform: translate(calc(-50% - 0.5rem));
+  }
+}
